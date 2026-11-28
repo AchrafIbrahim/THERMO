@@ -37,6 +37,8 @@ function normalize(raw) {
     timezone: raw.timezone,
     current: {
       temp: c.temp,
+      tempmin: c.tempmin,
+      tempmax: c.tempmax,
       feelslike: c.feelslike,
       humidity: c.humidity,
       windspeed: c.windspeed,
@@ -50,6 +52,7 @@ function normalize(raw) {
     },
     days: raw.days.slice(0, 7).map((d) => ({
       date: d.datetime,
+      temp: d.temp,
       tempMax: d.tempmax,
       tempMin: d.tempmin,
       rainChance: d.precipprob,

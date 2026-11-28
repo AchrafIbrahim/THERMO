@@ -29,11 +29,10 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* API Testing with Loc
-fetchWeather("Jakarta")
+/* API Testing with Loc */
+fetchWeather("Tokyo")
   .then(console.log)
   .catch((err) => console.error(err.message));
-*/
 
 preloadBackgrounds();
 applyTheme(getSavedTheme() ?? themeFromHour());
