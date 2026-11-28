@@ -7,7 +7,7 @@ export async function fetchWeather(location, { unit = "metric", signal } = {}) {
   url.search = new URLSearchParams({
     unitGroup: unit,
     include: "current,days,hours,fcst",
-    elements: "datetime,temp,tempmin,tempmax,feelslike,humidity,windspeed,uvindex,pressure,snow,precip,precipprob,icon,conditions",
+    elements: "datetime,temp,tempmin,tempmax,feelslike,humidity,windspeed,uvindex,pressure,snow,precip,precipprob,icon,conditions,cloudcover",
     contentType: "json",
     key: API_KEY,
   });
@@ -37,8 +37,8 @@ function normalize(raw) {
     timezone: raw.timezone,
     current: {
       temp: c.temp,
-      tempmin: c.tempmin,
-      tempmax: c.tempmax,
+      tempMin: c.tempmin,
+      tempMax: c.tempmax,
       feelslike: c.feelslike,
       humidity: c.humidity,
       windspeed: c.windspeed,
@@ -47,6 +47,7 @@ function normalize(raw) {
       snow: c.snow,
       precip: c.precip,
       precipprob: c.precipprob,
+      cloudcover: c.cloudcover,
       icon: c.icon,
       conditions: c.conditions,
     },

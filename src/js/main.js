@@ -29,10 +29,10 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* API Testing with Loc
+/* API Testing with Loc */
 fetchWeather("Tangerang")
   .then(console.log)
-  .catch((err) => console.error(err.message)); */
+  .catch((err) => console.error(err.message));
 
 preloadBackgrounds();
 applyTheme(getSavedTheme() ?? themeFromHour());
