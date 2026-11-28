@@ -12,6 +12,10 @@ export const dom = {
   switcher: document.getElementById("theme-switcher"),
   trigger: document.getElementById("theme-trigger"),
   menu: document.getElementById("theme-menu"),
+  searchForm: document.getElementById("search-form"),
+  searchInput: document.getElementById("input-search"),
+  refresh: document.getElementById("theme-refresh"),
+  cardBig: document.getElementById("theme-cardbig"),
 };
 
 export function preloadBackgrounds() {
@@ -51,9 +55,10 @@ export function applyTheme(theme) {
 }
 
 export function initForecastScroll() {
-  const scroller = document.getElementById("forecast-scroller");
-  if (!scroller) return;
+  document.querySelectorAll("[data-scroller]").forEach(initScroller);
+}
 
+function initScroller(scroller) {
   let isDown = false;
   let moved = false;
   let startX = 0;
@@ -92,4 +97,38 @@ export function initForecastScroll() {
   }
   scroller.addEventListener("pointerup", endDrag);
   scroller.addEventListener("pointercancel", endDrag);
+}
+
+//FUNCTION CALL API DATA
+function setField(name, value) {
+  document.querySelectorAll(`[data-field="${name}"]`).forEach((el) => (el.textContent = value));
+}
+
+export function renderCardBig(w) {
+  setField("city", w.city);
+  setField("temp", `${Math.round(w.current.temp)}°`);
+  setField("conditions", w.current.conditions);
+  setField("humidity", `Humidity: ${Math.round(w.current.humidity)}%`);
+  setField("cloudcover", `Cloudiness: ${Math.round(w.current.cloudcover)}%`);
+  setField("windspeed", `Windspeed: ${Math.round(w.current.windspeed)}Km/h`);
+  setField("precipprob", `Rain: ${Math.round(w.current.precipprob)}%`);
+  setField("pressure", `Pressure: ${Math.round(w.current.pressure)}mb`);
+  setField("uvindex", `UV Index: ${Math.round(w.current.uvindex)}`);
+  setField("error", "");
+  setStatus("success");
+}
+
+function setStatus(status) {
+  dom.cardBig.dataset.state = status;
+  dom.cardBig.setAttribute("aria-busy", String(status === "loading"));
+  dom.refresh.disabled = status === "loading";
+}
+
+export function renderLoading() {
+  setStatus("loading");
+}
+
+export function renderError(message) {
+  setField("error", message);
+  setStatus("error");
 }

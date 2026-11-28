@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:," />
     <title>THERMO</title>
   </head>
   <body class="m-0 p-0">
@@ -76,9 +77,9 @@
             </div>
             <!--SEARCH AND REFRESH-->
             <div class="main-searchbar-refresh text-neutral-white text-label-large w-full gap-[10px] flex flex-row justify-center items-center">
-              <form role="search" id="theme-search" class="search-bar glass theme-switcher-black max-w-[600px] w-full md:w-[600px] h-12 px-[7px] py-[6px] flex items-center">
-                <input type="search" placeholder="Find location..." aria-label="Input Search" class="min-w-0 flex-1 text-right border-none outline-none focus:ring-0 bg-transparent appearance-none" />
-                <button class="w-8 h-8 shrink-0">
+              <form role="search" id="search-form" class="search-bar glass theme-switcher-black max-w-[600px] w-full md:w-[600px] h-12 px-[7px] py-[6px] flex items-center">
+                <input id="input-search" type="search" placeholder="Find location..." aria-label="Input Search" class="min-w-0 flex-1 text-right border-none outline-none focus:ring-0 bg-transparent appearance-none" />
+                <button id="theme-search" class="w-8 h-8 shrink-0">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
                       d="M9.5 16C7.68333 16 6.146 15.3707 4.888 14.112C3.63 12.8533 3.00067 11.316 3 9.5C2.99933 7.684 3.62867 6.14667 4.888 4.888C6.14733 3.62933 7.68467 3 9.5 3C11.3153 3 12.853 3.62933 14.113 4.888C15.373 6.14667 16.002 7.684 16 9.5C16 10.2333 15.8833 10.925 15.65 11.575C15.4167 12.225 15.1 12.8 14.7 13.3L20.3 18.9C20.4833 19.0833 20.575 19.3167 20.575 19.6C20.575 19.8833 20.4833 20.1167 20.3 20.3C20.1167 20.4833 19.8833 20.575 19.6 20.575C19.3167 20.575 19.0833 20.4833 18.9 20.3L13.3 14.7C12.8 15.1 12.225 15.4167 11.575 15.65C10.925 15.8833 10.2333 16 9.5 16ZM9.5 14C10.75 14 11.8127 13.5627 12.688 12.688C13.5633 11.8133 14.0007 10.7507 14 9.5C13.9993 8.24933 13.562 7.187 12.688 6.313C11.814 5.439 10.7513 5.00133 9.5 5C8.24867 4.99867 7.18633 5.43633 6.313 6.313C5.43967 7.18967 5.002 8.252 5 9.5C4.998 10.748 5.43567 11.8107 6.313 12.688C7.19033 13.5653 8.25267 14.0027 9.5 14Z"
@@ -101,11 +102,15 @@
             </div>
             <!--CARD BIG-->
             <section class="w-full p-0 m-0 max-w-[1030px]">
-              <div id="theme-cardbig" class="card-big glass theme-switcher-black flex flex-col lg:flex-row justify-between items-center lg:items-stretch max-w-[1030px] w-full h-fit gap-[20px] p-[20px]">
+              <div
+                id="theme-cardbig"
+                class="group data-[state=loading]:animate-pulse card-big glass theme-switcher-black flex flex-col lg:flex-row justify-between items-center lg:items-stretch max-w-[1030px] w-full h-fit gap-[20px] p-[20px]"
+              >
                 <div class="card-big-top w-full h-auto flex flex-row lg:grid lg:grid-cols-2 justify-between items-center gap-4 lg:gap-25">
                   <div class="card-big-top-left shrink-0 h-fit flex flex-col gap-[16px]">
                     <div class="card-big-top-left-loc text-heading-h5 text-neutral-white w-full h-full flex flex-col items-start">
-                      <span data-field="city" class="location">Jakarta</span>
+                      <span data-field="city" class="location">--</span>
+                      <p data-field="error" class="hidden group-data-[state=error]:block text-body-regular"></p>
                     </div>
                     <div class="card-big-top-left-temp flex flex-row items-center gap-8">
                       <svg class="shrink-0 size-11 md:size-12" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -122,23 +127,23 @@
                           fill="#E0E0E0"
                         />
                       </svg>
-                      <span data-field="temp" class="temp text-num-heading-h1 text-neutral-white whitespace-nowrap">29°C</span>
+                      <span data-field="temp" class="temp text-num-heading-h1 text-neutral-white whitespace-nowrap">--°C</span>
                     </div>
                   </div>
                   <div class="card-big-top-right text-heading-h5 text-neutral-white min-w-0 w-min h-fit flex items-center justify-center text-center">
-                    <span data-field="conditions" class="temp-desc">Partly Sunny</span>
+                    <span data-field="conditions" class="temp-desc">--</span>
                   </div>
                 </div>
                 <div class="card-big-bottom w-full text-neutral-white text-body-large">
                   <div
                     class="card-big-bottom-content grid grid-flow-col grid-cols-[auto_auto] grid-rows-3 md:grid-rows-2 md:border-t md:border-neutral-white/50 lg:border-none w-full md:justify-between items-center gap-x-10 gap-y-1.5 md:pt-5 lg:pt-6 md:pb-5"
                   >
-                    <span data-field="humidity" class="humid">Humidity: 80%</span>
-                    <span data-field="cloudcover" class="cloud">Cloudiness: 56%</span>
-                    <span data-field="windspeed" class="wind">Wind: 12 Km/h</span>
-                    <span data-field="precipprob" class="rain">Rain: 55%</span>
-                    <span data-field="pressure" class="pressure">Pressure: 56%</span>
-                    <span data-field="uvindex" class="uv">UV: 12 Km/h</span>
+                    <span data-field="humidity" class="humid">--%</span>
+                    <span data-field="cloudcover" class="cloud">--%</span>
+                    <span data-field="windspeed" class="wind">--Km/h</span>
+                    <span data-field="precipprob" class="rain">--%</span>
+                    <span data-field="pressure" class="pressure">--mb</span>
+                    <span data-field="uvindex" class="uv">--</span>
                   </div>
                 </div>
               </div>
@@ -151,7 +156,7 @@
                   <h2>7 Days Forecast</h2>
                 </div>
                 <ul
-                  id="forecast-scroller"
+                  id="data-scroller"
                   class="w-full h-fit flex flex-row justify-start items-center gap-[10px] select-none md:cursor-grab overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                   tabindex="0"
                   aria-label="7 days forecast"
@@ -395,7 +400,7 @@
                   <h2>Last 24 Hours</h2>
                 </div>
                 <ul
-                  id="forecast-scroller"
+                  id="data-scroller"
                   class="w-full h-fit flex flex-row justify-start items-center gap-[10px] select-none md:cursor-grab overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                   tabindex="0"
                   aria-label="24 Hours forecast"
@@ -698,7 +703,7 @@
                   <h2>Next 24 Hours</h2>
                 </div>
                 <ul
-                  id="forecast-scroller"
+                  id="data-scroller"
                   class="w-full h-fit flex flex-row justify-start items-center gap-[10px] select-none md:cursor-grab overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
                   tabindex="0"
                   aria-label="24 Hours forecast"
@@ -1001,6 +1006,8 @@
         </footer>
       </div>
     </div>
+    <!--DEBUGGING-->
+
     <script type="module" src="./src/js/main.js"></script>
   </body>
 </html>

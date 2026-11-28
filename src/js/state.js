@@ -5,6 +5,10 @@ export const themes = {
   night: { label: "Night", bg: "./src/assets/img/bg-night-ground.png", tone: "theme-switcher-white" },
 };
 
+const state = { location: null, weather: null, status: "idle", error: null };
+export const getState = () => state;
+export const setState = (patch) => Object.assign(state, patch);
+
 const STORAGE_KEY = "thermo-theme";
 
 export function getSavedTheme() {
@@ -16,7 +20,7 @@ export function getSavedTheme() {
   }
 }
 
-export function saveTheme() {
+export function saveTheme(theme) {
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {}

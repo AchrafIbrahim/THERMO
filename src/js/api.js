@@ -67,3 +67,14 @@ function normalize(raw) {
     })),
   };
 }
+
+export function getUserLocation() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) return reject(new Error("Lokasi tidak didukung"));
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve(`${pos.coords.latitude},${pos.coords.longitude}`),
+      () => reject(new Error("Izin lokasi ditolak")),
+      { timeout: 8000 },
+    );
+  });
+}

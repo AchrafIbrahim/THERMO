@@ -1,7 +1,7 @@
-import { getSavedTheme, saveTheme } from "./state.js";
+import { getSavedTheme, saveTheme, getState, setState } from "./state.js";
 import { themeFromHour } from "./utils.js";
-import { dom, applyTheme, setMenuOpen, isMenuOpen, preloadBackgrounds, initForecastScroll } from "./ui.js";
-import { fetchWeather } from "./api.js";
+import { dom, applyTheme, setMenuOpen, isMenuOpen, preloadBackgrounds, initForecastScroll, renderCardBig, renderError, renderLoading } from "./ui.js";
+import { fetchWeather, getUserLocation } from "./api.js";
 
 function selectTheme(theme) {
   applyTheme(theme);
@@ -29,10 +29,55 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* API Testing with Loc */
+/* API Testing with Loc 
 fetchWeather("Tangerang")
   .then(console.log)
-  .catch((err) => console.error(err.message));
+  .catch((err) => console.error(err.message));*/
+
+let controller;
+
+async function loadWeather(location) {
+  controller?.abort();
+  controller = new AbortController();
+
+  setState({ location, status: "loading" });
+  renderLoading();
+
+  try {
+    const weather = await fetchWeather(location, { signal: controller.signal });
+    setState({ weather, status: "success" });
+    renderCardBig(weather);
+  } catch (err) {
+    if (err.name === "AbortError") return;
+    setState({ status: "error", error: err.message });
+    renderError(err.message);
+  }
+}
+
+//Search
+dom.searchForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = dom.searchInput.value.trim();
+  if (q) loadWeather(q);
+});
+
+//Refresh
+dom.refresh.addEventListener("click", () => {
+  const { location } = getState();
+  if (location) loadWeather(location);
+});
+
+//Load Location based on current location
+async function init() {
+  renderLoading();
+  try {
+    loadWeather(await getUserLocation());
+  } catch (err) {
+    console.warn("Auto-detect gagal:", err.message);
+    loadWeather("Jakarta");
+  }
+}
+init();
 
 preloadBackgrounds();
 applyTheme(getSavedTheme() ?? themeFromHour());
