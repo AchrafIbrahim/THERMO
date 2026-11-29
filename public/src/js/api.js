@@ -1,16 +1,5 @@
-import { API_KEY } from "./config.js";
-
-const BASE_URL = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline";
-
-export async function fetchWeather(location, { unit = "metric", signal } = {}) {
-  const url = new URL(`${BASE_URL}/${encodeURIComponent(location)}`);
-  url.search = new URLSearchParams({
-    unitGroup: unit,
-    include: "current,days,hours,fcst",
-    elements: "datetime,temp,tempmin,tempmax,feelslike,humidity,windspeed,uvindex,pressure,snow,precip,precipprob,icon,conditions,cloudcover",
-    contentType: "json",
-    key: API_KEY,
-  });
+export async function fetchWeather(location, { signal } = {}) {
+  const url = `/api/weather?location=${encodeURIComponent(location)}`;
 
   let res;
   try {

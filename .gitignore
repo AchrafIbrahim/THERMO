@@ -1,7 +1,5 @@
 node_modules/
-src/css/output.css
-src/js/config.js
-node_modules/
+public/src/css/output.css
 *.log
 npm-debug.log*
 .env
@@ -9,3 +7,6 @@ npm-debug.log*
 .DS_Store
 .vscode/*
 !.vscode/settings.json
+.dev.vars
+.dev.vars*
+.wrangler/

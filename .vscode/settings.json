@@ -1,5 +1,5 @@
 {
-  "tailwindCSS.experimental.configFile": "./src/css/input.css",
+  "tailwindCSS.experimental.configFile": "./public/src/css/input.css",
   "css.lint.unknownAtRules": "ignore",
   "editor.quickSuggestions": {
     "strings": "on"
