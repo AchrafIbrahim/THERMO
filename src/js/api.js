@@ -72,9 +72,35 @@ export function getUserLocation() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) return reject(new Error("Lokasi tidak didukung"));
     navigator.geolocation.getCurrentPosition(
-      (pos) => resolve(`${pos.coords.latitude},${pos.coords.longitude}`),
-      () => reject(new Error("Izin lokasi ditolak")),
+      (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+      (err) => {
+        const reasons = {
+          1: "Izin lokasi ditolak",
+          2: "Posisi tidak tersedia (layanan lokasi perangkat mati?)",
+          3: "Timeout saat mencari lokasi",
+        };
+        reject(new Error(reasons[err.code] ?? err.message));
+      },
       { timeout: 8000 },
     );
   });
+}
+
+export async function getPlaceName(lat, lon) {
+  try {
+    const url = new URL("https://api.bigdatacloud.net/data/reverse-geocode-client");
+    url.search = new URLSearchParams({
+      latitude: lat,
+      longitude: lon,
+      localityLanguage: "en",
+    });
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const d = await res.json();
+    console.log("Reverse geocode:", d);
+    const place = d.city || d.locality;
+    return [place, d.countryName].filter(Boolean).join(", ") || null;
+  } catch {
+    return null;
+  }
 }

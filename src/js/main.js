@@ -1,7 +1,7 @@
 import { getSavedTheme, saveTheme, getState, setState } from "./state.js";
 import { themeFromHour } from "./utils.js";
 import { dom, applyTheme, setMenuOpen, isMenuOpen, preloadBackgrounds, initForecastScroll, renderCardBig, renderError, renderLoading } from "./ui.js";
-import { fetchWeather, getUserLocation } from "./api.js";
+import { fetchWeather, getUserLocation, getPlaceName } from "./api.js";
 
 function selectTheme(theme) {
   applyTheme(theme);
@@ -34,17 +34,18 @@ fetchWeather("Tangerang")
   .then(console.log)
   .catch((err) => console.error(err.message));*/
 
-let controller;
+let controller = null;
 
-async function loadWeather(location) {
-  controller?.abort();
+async function loadWeather(location, label = null) {
+  if (controller) controller.abort();
   controller = new AbortController();
 
-  setState({ location, status: "loading" });
+  setState({ location, label, status: "loading" });
   renderLoading();
 
   try {
     const weather = await fetchWeather(location, { signal: controller.signal });
+    if (label) weather.city = label;
     setState({ weather, status: "success" });
     renderCardBig(weather);
   } catch (err) {
@@ -63,15 +64,17 @@ dom.searchForm.addEventListener("submit", (e) => {
 
 //Refresh
 dom.refresh.addEventListener("click", () => {
-  const { location } = getState();
-  if (location) loadWeather(location);
+  const { location, label } = getState();
+  if (location) loadWeather(location, label);
 });
 
 //Load Location based on current location
 async function init() {
   renderLoading();
   try {
-    loadWeather(await getUserLocation());
+    const { lat, lon } = await getUserLocation();
+    const label = (await getPlaceName(lat, lon)) ?? "Current location";
+    loadWeather(`${lat},${lon}`, label);
   } catch (err) {
     console.warn("Auto-detect gagal:", err.message);
     loadWeather("Jakarta");
