@@ -107,12 +107,12 @@
                 class="group data-[state=loading]:animate-pulse card-big glass theme-switcher-black flex flex-col lg:flex-row justify-between items-center lg:items-stretch max-w-[1030px] w-full h-fit gap-[20px] p-[20px]"
               >
                 <div class="card-big-top w-full h-auto flex flex-row lg:grid lg:grid-cols-2 justify-between items-center gap-4 lg:gap-25">
-                  <div class="card-big-top-left shrink-0 h-fit flex flex-col gap-[16px]">
-                    <div class="card-big-top-left-loc text-heading-h5 text-neutral-white w-full h-full flex flex-col items-start">
+                  <div class="card-big-top-left min-w-0 flex-1 h-fit flex flex-col gap-[16px] [overflow-wrap:anywhere]">
+                    <div class="card-big-top-left-loc text-heading-h5 text-neutral-white flex flex-col items-start">
                       <span data-field="city" class="location">--</span>
                       <p data-field="error" class="hidden group-data-[state=error]:block text-body-regular"></p>
                     </div>
-                    <div class="card-big-top-left-temp flex flex-row items-center gap-8">
+                    <div class="card-big-top-left-temp flex flex-row items-center gap-4 sm:gap-8">
                       <svg class="shrink-0 size-11 md:size-12" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                           d="M11.4583 24.9999C11.4583 28.5914 12.885 32.0358 15.4246 34.5753C17.9642 37.1149 21.4085 38.5416 25 38.5416C28.5915 38.5416 32.0359 37.1149 34.5754 34.5753C37.115 32.0358 38.5417 28.5914 38.5417 24.9999C38.5417 21.4084 37.115 17.9641 34.5754 15.4245C32.0359 12.885 28.5915 11.4583 25 11.4583C21.4085 11.4583 17.9642 12.885 15.4246 15.4245C12.885 17.9641 11.4583 21.4084 11.4583 24.9999Z"
@@ -130,13 +130,13 @@
                       <span data-field="temp" class="temp text-num-heading-h1 text-neutral-white whitespace-nowrap">--°C</span>
                     </div>
                   </div>
-                  <div class="card-big-top-right text-heading-h5 text-neutral-white min-w-0 w-min h-fit flex items-center justify-center text-center">
+                  <div class="card-big-top-right text-heading-h5 text-neutral-white shrink-0 w-min h-fit flex items-center justify-center text-center">
                     <span data-field="conditions" class="temp-desc">--</span>
                   </div>
                 </div>
-                <div class="card-big-bottom w-full text-neutral-white text-body-large">
+                <div class="card-big-bottom w-full lg:self-center text-neutral-white text-body-large">
                   <div
-                    class="card-big-bottom-content grid grid-flow-col grid-cols-[auto_auto] grid-rows-3 md:grid-rows-2 md:border-t md:border-neutral-white/50 lg:border-none w-full md:justify-between items-center gap-x-10 gap-y-1.5 md:pt-5 lg:pt-6 md:pb-5"
+                    class="card-big-bottom-content grid grid-flow-col grid-cols-[auto_auto] grid-rows-3 md:grid-rows-2 md:border-t md:border-neutral-white/50 lg:border-none w-full md:justify-between items-center gap-x-5 gap-y-1.5 md:pt-5 lg:pt-6 md:pb-5"
                   >
                     <span data-field="humidity" class="humid">--%</span>
                     <span data-field="cloudcover" class="cloud">--%</span>
