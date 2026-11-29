@@ -4,3 +4,10 @@ export function themeFromHour(h = new Date().getHours()) {
   if (h >= 17 && h < 19) return "evening";
   return "night";
 }
+
+const ICON_DIR = "./src/assets/icons";
+export const FALLBACK_ICON = "cloudy";
+
+export function getWeatherIcon(iconId) {
+  return `${ICON_DIR}/${iconId || FALLBACK_ICON}.svg`;
+}

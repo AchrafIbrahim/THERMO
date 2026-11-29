@@ -1,4 +1,5 @@
 import { themes } from "./state.js";
+import { getWeatherIcon, FALLBACK_ICON } from "./utils.js";
 
 const bgContainer = document.getElementById("bg-container");
 const triggerIcon = document.getElementById("theme-trigger-icon");
@@ -104,8 +105,20 @@ function setField(name, value) {
   document.querySelectorAll(`[data-field="${name}"]`).forEach((el) => (el.textContent = value));
 }
 
+function setIcon(name, iconId, alt = "") {
+  document.querySelectorAll(`img[data-field="${name}"]`).forEach((img) => {
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = getWeatherIcon(FALLBACK_ICON);
+    };
+    img.src = getWeatherIcon(iconId);
+    img.alt = alt;
+  });
+}
+
 export function renderCardBig(w) {
   setField("city", w.city);
+  setField("icon", w.current.icon, w.current.conditions);
   setField("temp", `${Math.round(w.current.temp)}°`);
   setField("conditions", w.current.conditions);
   setField("humidity", `Humidity: ${Math.round(w.current.humidity)}%`);
