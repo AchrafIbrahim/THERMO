@@ -11,3 +11,10 @@ export const FALLBACK_ICON = "cloudy";
 export function getWeatherIcon(iconId) {
   return `${ICON_DIR}/${iconId || FALLBACK_ICON}.svg`;
 }
+
+export function formatWeekday(dateStr) {
+  return new Date(`${dateStr}T00:00:00Z`).toLocaleDateString("en-US", {
+    weekday: "long",
+    timeZone: "UTC",
+  });
+}

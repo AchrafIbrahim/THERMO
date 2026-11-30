@@ -1,6 +1,6 @@
 import { getSavedTheme, saveTheme, getState, setState } from "./state.js";
 import { themeFromHour } from "./utils.js";
-import { dom, applyTheme, setMenuOpen, isMenuOpen, preloadBackgrounds, initForecastScroll, renderCardBig, renderError, renderLoading } from "./ui.js";
+import { dom, applyTheme, setMenuOpen, isMenuOpen, preloadBackgrounds, initForecastScroll, renderWeather, renderError, renderLoading } from "./ui.js";
 import { fetchWeather, getUserLocation, getPlaceName } from "./api.js";
 
 function selectTheme(theme) {
@@ -47,7 +47,7 @@ async function loadWeather(location, label = null) {
     const weather = await fetchWeather(location, { signal: controller.signal });
     if (label) weather.city = label;
     setState({ weather, status: "success" });
-    renderCardBig(weather);
+    renderWeather(weather);
   } catch (err) {
     if (err.name === "AbortError") return;
     setState({ status: "error", error: err.message });
