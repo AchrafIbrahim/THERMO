@@ -118,7 +118,7 @@ function setIcon(name, iconId, alt = "") {
 
 export function renderCardBig(w) {
   setField("city", w.city);
-  setField("icon", w.current.icon, w.current.conditions);
+  setIcon("icon", w.current.icon, w.current.conditions);
   setField("temp", `${Math.round(w.current.temp)}°`);
   setField("conditions", w.current.conditions);
   setField("humidity", `Humidity: ${Math.round(w.current.humidity)}%`);
