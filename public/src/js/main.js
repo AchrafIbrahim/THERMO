@@ -1,7 +1,7 @@
 import { getSavedTheme, saveTheme, getState, setState } from "./state.js";
 import { themeFromHour } from "./utils.js";
-import { dom, applyTheme, setMenuOpen, isMenuOpen, preloadBackgrounds, initForecastScroll, renderWeather, renderError, renderLoading } from "./ui.js";
-import { fetchWeather, getUserLocation, getPlaceName } from "./api.js";
+import { dom, applyTheme, setMenuOpen, isMenuOpen, preloadBackgrounds, initForecastScroll, renderWeather, renderLast24, renderNext24, renderError, renderLoading } from "./ui.js";
+import { fetchWeather, fetchHistory, getUserLocation, getPlaceName } from "./api.js";
 
 function selectTheme(theme) {
   applyTheme(theme);
@@ -39,15 +39,18 @@ let controller = null;
 async function loadWeather(location, label = null) {
   if (controller) controller.abort();
   controller = new AbortController();
+  const { signal } = controller;
 
   setState({ location, label, status: "loading" });
   renderLoading();
 
   try {
-    const weather = await fetchWeather(location, { signal: controller.signal });
+    const weather = await fetchWeather(location, { signal });
     if (label) weather.city = label;
     setState({ weather, status: "success" });
     renderWeather(weather);
+    loadHistory(location, weather, signal);
+    load;
   } catch (err) {
     if (err.name === "AbortError") return;
     setState({ status: "error", error: err.message });
@@ -81,6 +84,17 @@ async function init() {
   }
 }
 init();
+
+//Last 24 Hours
+async function loadHistory(location, weather, signal) {
+  try {
+    const hours = await fetchHistory(location, { signal });
+    renderLast24(weather, hours);
+  } catch (err) {
+    if (err.name === "AbortError") return;
+    console.warn("History gagal:", err.message); // tampilan tetap berisi jam hari ini
+  }
+}
 
 preloadBackgrounds();
 applyTheme(getSavedTheme() ?? themeFromHour());

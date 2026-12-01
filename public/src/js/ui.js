@@ -1,5 +1,5 @@
 import { themes } from "./state.js";
-import { getWeatherIcon, FALLBACK_ICON, formatWeekday } from "./utils.js";
+import { getWeatherIcon, FALLBACK_ICON, formatWeekday, formatHour, nextHours, lastHours } from "./utils.js";
 
 const bgContainer = document.getElementById("bg-container");
 const triggerIcon = document.getElementById("theme-trigger-icon");
@@ -140,30 +140,20 @@ export function renderCardBig(w) {
 const num = (v) => (Number.isFinite(v) ? Math.round(v) : "--");
 
 export function renderForecastDays(days) {
-  const list = document.getElementById("forecast-days");
-  const tpl = document.getElementById("tpl-day");
-  if (!list || !tpl) return;
-
-  const frag = document.createDocumentFragment();
-
-  days.forEach((day, i) => {
-    const card = tpl.content.firstElementChild.cloneNode(true);
-    setTone(card, currentTone());
+  renderCards("forecast-days", "tpl-day", days, (card, day, i) => {
     setField("day-name", i === 0 ? "Today" : formatWeekday(day.date), card);
     setIcon("day-icon", day.icon, day.conditions, card);
     setField("day-temp", `${num(day.temp)}°`, card);
     setField("day-conditions", day.conditions ?? "--", card);
     setField("day-rain", `${num(day.rainChance)}%`, card);
-    frag.appendChild(card);
   });
-
-  list.replaceChildren(frag);
-  list.scrollLeft = 0;
 }
 
 export function renderWeather(w) {
   renderCardBig(w);
   renderForecastDays(w.days);
+  renderNext24(w);
+  renderLast24(w, []);
 }
 
 function setStatus(status) {
@@ -179,4 +169,39 @@ export function renderLoading() {
 export function renderError(message) {
   setField("error", message);
   setStatus("error");
+}
+
+function renderCards(listId, tplId, items, fill) {
+  const list = document.getElementById(listId);
+  const tpl = document.getElementById(tplId);
+  if (!list || !tpl) return;
+
+  const frag = document.createDocumentFragment();
+  items.forEach((item, i) => {
+    const card = tpl.content.firstElementChild.cloneNode(true);
+    setTone(card, currentTone());
+    fill(card, item, i);
+    frag.appendChild(card);
+  });
+
+  list.replaceChildren(frag);
+  list.scrollLeft = 0;
+}
+
+function fillHour(card, h, timeZone) {
+  setField("hour-time", formatHour(h.epoch, timeZone), card);
+  setIcon("hour-icon", h.icon, h.conditions, card);
+  setField("hour-temp", `${num(h.temp)}°`, card);
+  setField("hour-conditions", h.conditions ?? "--", card);
+  setField("hour-rain", `${num(h.rainChance)}%`, card);
+}
+
+export function renderNext24(w) {
+  const hours = nextHours(w.days, w.current.epoch);
+  renderCards("forecast-next24", "tpl-hour", hours, (card, h) => fillHour(card, h, w.timezone));
+}
+
+export function renderLast24(w, yesterdayHours) {
+  const hours = lastHours(yesterdayHours, w.days, w.current.epoch);
+  renderCards("forecast-last24", "tpl-hour", hours, (card, h) => fillHour(card, h, w.timezone));
 }

@@ -19,12 +19,21 @@ export async function fetchWeather(location, { signal } = {}) {
   return normalize(await res.json());
 }
 
+const normalizeHour = (h) => ({
+  epoch: h.datetimeEpoch,
+  temp: h.temp,
+  icon: h.icon,
+  conditions: h.conditions,
+  rainChance: h.precipprob,
+});
+
 function normalize(raw) {
   const c = raw.currentConditions;
   return {
     city: raw.resolvedAddress,
     timezone: raw.timezone,
     current: {
+      epoch: c.datetimeEpoch,
       temp: c.temp,
       tempMin: c.tempmin,
       tempMax: c.tempmax,
@@ -48,11 +57,7 @@ function normalize(raw) {
       rainChance: d.precipprob,
       conditions: d.conditions,
       icon: d.icon,
-      hours: d.hours.map((h) => ({
-        time: h.datetime,
-        temp: h.temp,
-        icon: h.icon,
-      })),
+      hours: (d.hours ?? []).map(normalizeHour),
     })),
   };
 }
@@ -92,4 +97,11 @@ export async function getPlaceName(lat, lon) {
   } catch {
     return null;
   }
+}
+
+export async function fetchHistory(location, { signal } = {}) {
+  const res = await fetch(`/api/history?location=${encodeURIComponent(location)}`, { signal });
+  if (!res.ok) throw new Error(`History error (${res.status})`);
+  const raw = await res.json();
+  return (raw.days?.[0]?.hours ?? []).map(normalizeHour);
 }
