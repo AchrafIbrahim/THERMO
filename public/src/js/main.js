@@ -50,7 +50,6 @@ async function loadWeather(location, label = null) {
     setState({ weather, status: "success" });
     renderWeather(weather);
     loadHistory(location, weather, signal);
-    load;
   } catch (err) {
     if (err.name === "AbortError") return;
     setState({ status: "error", error: err.message });
