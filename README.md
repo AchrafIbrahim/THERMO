@@ -14,16 +14,16 @@ Live Demo: https://thermo.ibrahaji01.workers.dev
 - **Feature 3:** The User will be shown the previous and future 24 hour periods.
 - **Feature 4:** The weather outlook can be refreshed by the user.
 
-## Teknologi yang Digunakan
+## Tech
 - HTML5, CSS, Vanilla Javascript
 - Framework (CSSTailwind)
 
-## Prasyarat
+## Requirements
 Pastikan perangkatmu sudah terpasang:
 - [Tailwind]([https://nodejs.org](https://tailwindcss.com/docs/installation/using-vite))
 - Git
 
-## Cara Instalasi & Menjalankan
+## Installation
 
 1. **Clone repository**
    ```bash
