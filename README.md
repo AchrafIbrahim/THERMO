@@ -1,10 +1,11 @@
 # THERMO
 
 A simple weather web app using visual crossing weather API. One of Intermediate Frontend project in Roadmap.sh. Below is the project link from Roadmap.sh
+
 Roadmap Weather Web App project: https://roadmap.sh/projects/weather-app
 Visual Crossing Weather API: https://www.visualcrossing.com/weather-api
 
-> **Demo:** [Live Demo](thermo.ibrahaji01.workers.dev) 
+> **Live Demo:** thermo.ibrahaji01.workers.dev 
 
 ## Feature
 - **Feature 1:** The User should be able to enter a location into an input field
